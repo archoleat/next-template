@@ -43,7 +43,7 @@ metadata and social image before publishing.
 
 ```shell
 bun run build
-bun eslint 'src/**/*.{ts,tsx}'
+bun eslint src
 bun prettier . --check
 bun remark . --quiet --frail
 ```

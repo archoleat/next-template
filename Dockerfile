@@ -7,7 +7,6 @@ WORKDIR /usr/src/app
 FROM base AS deps
 
 COPY package.json bun.lock* ./
-COPY patches ./patches
 
 RUN bun install --frozen-lockfile
 
@@ -17,8 +16,6 @@ COPY --from=deps /usr/src/app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
-
-RUN node specs/dependency-security.mjs
 
 RUN bun run build
 

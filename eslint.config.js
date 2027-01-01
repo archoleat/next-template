@@ -1,4 +1,4 @@
-import { defineFlatConfig } from 'eslint-define-config';
+import { defineConfig } from 'eslint/config';
 import { fixupPluginRules } from '@eslint/compat';
 import eslintPluginReactHooksPlugin from 'eslint-plugin-react-hooks';
 import globals from 'globals';
@@ -13,7 +13,7 @@ import typeScriptParser from '@typescript-eslint/parser';
 import typescriptPlugin from '@typescript-eslint/eslint-plugin';
 import unicornPlugin from 'eslint-plugin-unicorn';
 
-export default defineFlatConfig([
+export default defineConfig([
   {
     ...nextPlugin.configs['core-web-vitals'],
     ...nextPlugin.configs['recommended'],
